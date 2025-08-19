@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "multi-agent-consensus"
+version = "0.1.0"
+description = "Byzantine Fault-Tolerant (BFT) consensus, Borda count, and cross-agent debate protocol engine."
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Imtiaz Hasan", email = "imtiaz.hasan121@gmail.com" }
+]
+keywords = ["multi-agent", "consensus", "byzantine-fault-tolerance", "debate-protocol", "bayesian"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+requires-python = ">=3.11"
+dependencies = [
+    
+]
+
+[project.urls]
+Homepage = "https://github.com/Imtiaz-Hasan/multi-agent-consensus"
+Repository = "https://github.com/Imtiaz-Hasan/multi-agent-consensus"
+Issues = "https://github.com/Imtiaz-Hasan/multi-agent-consensus/issues"
+Changelog = "https://github.com/Imtiaz-Hasan/multi-agent-consensus/blob/main/CHANGELOG.md"
+
+[project.scripts]
+agent-consensus = "multi_agent_consensus._cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "hypothesis>=6.100.0",
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "A", "C4", "PT", "RET", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "strict"
